@@ -3,6 +3,8 @@ import pytest
 from pytest_html import extras
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from pages.cart_page import CartPage
+from pages.checkout_page import CheckoutPage
 
 from config import config
 from pages.inventory_page import InventoryPage
@@ -44,6 +46,16 @@ def inventory_page(driver):
     LoginPage(driver).load().login(config.USERS["standard"], config.PASSWORD)
     page = InventoryPage(driver)
     assert page.is_loaded(), "Setup failed: inventory page did not load"
+    return page
+
+@pytest.fixture
+def checkout_page(inventory_page):
+    """Logged in, one item in the cart, on the checkout information form."""
+    inventory_page.add_to_cart(config.PRODUCTS[0][0])
+    inventory_page.open_cart()
+    CartPage(inventory_page.driver).checkout()
+    page = CheckoutPage(inventory_page.driver)
+    assert page.is_loaded(), "Setup failed: checkout information page did not load"
     return page
 
 @pytest.hookimpl(wrapper=True)

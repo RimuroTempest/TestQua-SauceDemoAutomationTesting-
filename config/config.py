@@ -47,6 +47,9 @@ MESSAGES = {
     "login_password_required": "Epic sadface: Password is required",
     "login_locked_out": "Epic sadface: Sorry, this user has been locked out.",
     "login_access_denied": "Epic sadface: You can only access '/inventory.html' when you are logged in.",
+    "chk_first_name_required": "Error: First Name is required",
+    "chk_last_name_required": "Error: Last Name is required",
+    "chk_postal_code_required": "Error: Postal Code is required",
 }
 # ---------- Expected products in default order (observed on the live site) ----------
 PRODUCTS = [
