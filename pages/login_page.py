@@ -11,6 +11,7 @@ class LoginPage(BasePage):
     PASSWORD_INPUT = (By.ID, "password")
     LOGIN_BUTTON = (By.ID, "login-button")
     ERROR_MESSAGE = (By.CSS_SELECTOR, "[data-test='error']")
+    ERROR_CLOSE_BUTTON = (By.CSS_SELECTOR, "[data-test='error-button']")
 
     # ---------- Actions ----------
     def load(self):
@@ -33,6 +34,9 @@ class LoginPage(BasePage):
         self.enter_password(password)
         self.click_login()
 
+    def dismiss_error(self):
+        self.click(self.ERROR_CLOSE_BUTTON)
+
     # ---------- Reading state ----------
     def get_error_message(self):
         return self.get_text(self.ERROR_MESSAGE)
@@ -42,3 +46,14 @@ class LoginPage(BasePage):
 
     def is_login_form_displayed(self):
         return self.is_displayed(self.LOGIN_BUTTON)
+
+    def are_form_elements_displayed(self):
+        """True only if username, password and the login button are all visible."""
+        return all(
+            self.is_displayed(locator)
+            for locator in (self.USERNAME_INPUT, self.PASSWORD_INPUT, self.LOGIN_BUTTON)
+        )
+
+    def get_password_field_type(self):
+        """'password' means the typed characters are masked."""
+        return self.get_attribute(self.PASSWORD_INPUT, "type")

@@ -39,3 +39,12 @@ CHECKOUT_INFO = {
     "last_name": "Dela Cruz",
     "postal_code": "6000",
 }
+
+# ---------- Expected application messages (observed on the live site) ----------
+MESSAGES = {
+    "login_no_match": "Epic sadface: Username and password do not match any user in this service",
+    "login_username_required": "Epic sadface: Username is required",
+    "login_password_required": "Epic sadface: Password is required",
+    "login_locked_out": "Epic sadface: Sorry, this user has been locked out.",
+    "login_access_denied": "Epic sadface: You can only access '/inventory.html' when you are logged in.",
+}
