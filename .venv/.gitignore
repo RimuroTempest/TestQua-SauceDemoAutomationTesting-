@@ -1,0 +1,14 @@
+# Virtual environment and IDE
+.venv/
+.idea/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated test output (we save final evidence separately in Phase 3)
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep

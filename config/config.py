@@ -1,0 +1,41 @@
+"""Central configuration for the SauceDemo automation framework."""
+import os
+from pathlib import Path
+
+# ---------- Paths ----------
+BASE_DIR = Path(__file__).resolve().parent.parent
+REPORTS_DIR = BASE_DIR / "reports"
+SCREENSHOTS_DIR = BASE_DIR / "screenshots"
+
+# ---------- Application under test ----------
+BASE_URL = "https://www.saucedemo.com/"
+INVENTORY_URL = BASE_URL + "inventory.html"
+
+# ---------- Browser settings ----------
+BROWSER = "chrome"
+# Override from the terminal: set HEADLESS=true  (PowerShell: $env:HEADLESS="true")
+HEADLESS = os.getenv("HEADLESS", "false").lower() == "true"
+WINDOW_SIZE = (1920, 1080)
+
+# ---------- Timeouts (seconds) ----------
+EXPLICIT_WAIT = 10   # default WebDriverWait timeout
+PAGE_LOAD_TIMEOUT = 30
+SLOW_USER_WAIT = 20  # for performance_glitch_user
+
+# ---------- Test accounts (public demo credentials) ----------
+PASSWORD = "secret_sauce"
+USERS = {
+    "standard": "standard_user",
+    "locked_out": "locked_out_user",
+    "problem": "problem_user",
+    "performance_glitch": "performance_glitch_user",
+    "error": "error_user",
+    "visual": "visual_user",
+}
+
+# ---------- Valid checkout data ----------
+CHECKOUT_INFO = {
+    "first_name": "Juan",
+    "last_name": "Dela Cruz",
+    "postal_code": "6000",
+}
