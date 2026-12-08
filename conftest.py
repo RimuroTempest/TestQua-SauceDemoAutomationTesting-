@@ -5,6 +5,8 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 
 from config import config
+from pages.inventory_page import InventoryPage
+from pages.login_page import LoginPage
 from utilities.helpers import file_to_base64, take_screenshot
 
 
@@ -36,6 +38,13 @@ def driver():
     finally:
         browser.quit()
 
+@pytest.fixture
+def inventory_page(driver):
+    """Standard user, already logged in and on the inventory page."""
+    LoginPage(driver).load().login(config.USERS["standard"], config.PASSWORD)
+    page = InventoryPage(driver)
+    assert page.is_loaded(), "Setup failed: inventory page did not load"
+    return page
 
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_makereport(item, call):

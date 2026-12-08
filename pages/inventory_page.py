@@ -11,6 +11,7 @@ class InventoryPage(BasePage):
     ITEMS = (By.CSS_SELECTOR, "[data-test='inventory-item']")
     ITEM_NAMES = (By.CSS_SELECTOR, "[data-test='inventory-item-name']")
     ITEM_PRICES = (By.CSS_SELECTOR, "[data-test='inventory-item-price']")
+    ITEM_DESCRIPTIONS = (By.CSS_SELECTOR, "[data-test='inventory-item-desc']")
     CART_BADGE = (By.CSS_SELECTOR, "[data-test='shopping-cart-badge']")
     CART_LINK = (By.CSS_SELECTOR, "[data-test='shopping-cart-link']")
     SORT_DROPDOWN = (By.CSS_SELECTOR, "[data-test='product-sort-container']")
@@ -20,17 +21,6 @@ class InventoryPage(BasePage):
     SORT_NAME_ZA = "za"
     SORT_PRICE_LOW_HIGH = "lohi"
     SORT_PRICE_HIGH_LOW = "hilo"
-
-    # ---------- Dynamic locator (XPath) ----------
-    @staticmethod
-    def _item_button(product_name):
-        """The Add/Remove button inside the product card with this name."""
-        return (
-            By.XPATH,
-            "//div[@data-test='inventory-item']"
-            f"[.//div[@data-test='inventory-item-name'][normalize-space()='{product_name}']]"
-            "//button",
-        )
 
     # ---------- Reading state ----------
     def get_title_text(self):
@@ -52,6 +42,9 @@ class InventoryPage(BasePage):
             for element in self.find_all(self.ITEM_PRICES)
         ]
 
+    def get_item_descriptions(self):
+        return [element.text for element in self.find_all(self.ITEM_DESCRIPTIONS)]
+
     def get_cart_count(self):
         """Number on the cart badge. The badge disappears when the cart is empty."""
         if self.is_displayed(self.CART_BADGE):
@@ -59,14 +52,14 @@ class InventoryPage(BasePage):
         return 0
 
     def get_button_text(self, product_name):
-        return self.get_text(self._item_button(product_name))
+        return self.get_text(self.product_button(product_name))
 
     # ---------- Actions ----------
     def add_to_cart(self, product_name):
-        self.click(self._item_button(product_name))
+        self.click(self.product_button(product_name))
 
     def remove_from_cart(self, product_name):
-        self.click(self._item_button(product_name))
+        self.click(self.product_button(product_name))
 
     def open_cart(self):
         self.click(self.CART_LINK)
