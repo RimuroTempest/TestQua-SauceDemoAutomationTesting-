@@ -3,12 +3,13 @@ import pytest
 from pytest_html import extras
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-from pages.cart_page import CartPage
-from pages.checkout_page import CheckoutPage
 
 from config import config
+from pages.cart_page import CartPage
+from pages.checkout_page import CheckoutPage
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
+from pages.overview_page import OverviewPage
 from utilities.helpers import file_to_base64, take_screenshot
 
 
@@ -40,6 +41,7 @@ def driver():
     finally:
         browser.quit()
 
+
 @pytest.fixture
 def inventory_page(driver):
     """Standard user, already logged in and on the inventory page."""
@@ -47,6 +49,7 @@ def inventory_page(driver):
     page = InventoryPage(driver)
     assert page.is_loaded(), "Setup failed: inventory page did not load"
     return page
+
 
 @pytest.fixture
 def checkout_page(inventory_page):
@@ -57,6 +60,24 @@ def checkout_page(inventory_page):
     page = CheckoutPage(inventory_page.driver)
     assert page.is_loaded(), "Setup failed: checkout information page did not load"
     return page
+
+
+@pytest.fixture
+def overview_page(checkout_page):
+    """Valid checkout information submitted; sitting on the checkout overview."""
+    checkout_page.submit_info(**config.CHECKOUT_INFO)
+    page = OverviewPage(checkout_page.driver)
+    assert page.is_loaded(), "Setup failed: overview page did not load"
+    return page
+
+
+@pytest.fixture
+def completed_order(overview_page):
+    """Order finished; sitting on the order-complete screen."""
+    overview_page.finish()
+    assert overview_page.is_order_complete(), "Setup failed: order was not completed"
+    return overview_page
+
 
 @pytest.hookimpl(wrapper=True)
 def pytest_runtest_makereport(item, call):

@@ -52,6 +52,8 @@ MESSAGES = {
     "chk_postal_code_required": "Error: Postal Code is required",
     "ovr_payment": "SauceCard #31337",
     "ovr_shipping": "Free Pony Express Delivery!",
+    "ord_header": "Thank you for your order!",
+    "ord_text": "Your order has been dispatched, and will arrive just as fast as the pony can get there!",
 }
 
 # ---------- Expected products in default order (observed on the live site) ----------
