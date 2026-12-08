@@ -38,6 +38,12 @@ class BasePage:
     def get_title(self):
         return self.driver.title
 
+    def back(self):
+        self.driver.back()
+
+    def refresh(self):
+        self.driver.refresh()
+
     def wait_for_url_contains(self, text, timeout=None):
         return self._wait_until(
             EC.url_contains(text), f"URL to contain '{text}'", timeout

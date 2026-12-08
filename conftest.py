@@ -45,7 +45,7 @@ def pytest_runtest_makereport(item, call):
         browser = item.funcargs.get("driver")
         if browser is not None:
             try:
-                path = take_screenshot(browser, item.name)
+                path = take_screenshot(browser, item.nodeid)
                 image = file_to_base64(path)
                 report.extras = getattr(report, "extras", []) + [
                     extras.png(image, "Failure screenshot")

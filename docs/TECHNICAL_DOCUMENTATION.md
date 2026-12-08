@@ -253,7 +253,7 @@ The `driver` fixture is function-scoped, so each test gets its own browser.
 
 ## 14. Reporting Mechanism
 
-`pytest.ini` adds `--html=reports/report.html --self-contained-html` to every
+`pytest.ini` adds `--html=reports/test_report.html --self-contained-html` to every
 run, so a plain `pytest` produces the report. The report lists each test, its
 result and duration, error details for failures, and the failure screenshot.
 `-ra` prints a short summary of non-passing tests in the terminal. The report
@@ -293,7 +293,7 @@ python -c "from config import config; print(config.BASE_DIR)"
 | Run without a visible browser | `$env:HEADLESS="true"; pytest` |
 | Run one category (once tests are marked) | `pytest -m negative` |
 
-Open `reports/report.html` in a browser to view the report.
+Open `reports/test_report.html` in a browser to view the report.
 
 ## 17. Current Status and Known Limitations
 

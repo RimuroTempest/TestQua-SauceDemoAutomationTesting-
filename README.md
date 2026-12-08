@@ -64,7 +64,7 @@ pip install -r requirements.txt
 pytest
 ```
 
-Every run writes an HTML report to `reports/report.html`.
+Every run writes an HTML report to `reports/test_report.html`.
 When a test fails, a screenshot is saved to `screenshots/` and embedded in the report.
 
 Run a specific file:
