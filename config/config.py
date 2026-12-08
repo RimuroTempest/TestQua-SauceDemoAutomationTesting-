@@ -50,7 +50,10 @@ MESSAGES = {
     "chk_first_name_required": "Error: First Name is required",
     "chk_last_name_required": "Error: Last Name is required",
     "chk_postal_code_required": "Error: Postal Code is required",
+    "ovr_payment": "SauceCard #31337",
+    "ovr_shipping": "Free Pony Express Delivery!",
 }
+
 # ---------- Expected products in default order (observed on the live site) ----------
 PRODUCTS = [
     ("Sauce Labs Backpack", 29.99),

@@ -56,3 +56,5 @@ class CheckoutPage(BasePage):
 
     def cancel(self):
         self.click(self.CANCEL_BUTTON)
+
+    
